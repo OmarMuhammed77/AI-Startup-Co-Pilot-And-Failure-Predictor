@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DEPI Project Infographic — AI Startup Co-Pilot &amp; Failure Predictor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: system-ui, sans-serif; padding: 16px; gap: 12px; }
+    .toolbar { color: #cbd5e1; font-size: 14px; display: flex; gap: 12px; align-items: center; }
+    button { background: #0ea5e9; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); background: #fff; }
+    @media print {
+      .toolbar { display: none; }
+      body { padding: 0; background: #fff; }
+      img { width: 100vw; height: 100vh; object-fit: contain; box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>DEPI 16:9 Infographic (2560×1440) — Insert <code>project_infographic.svg</code> directly into PowerPoint/Slides or export PNG/PDF:</span>
+    <button onclick="downloadPng()">Download PNG (2560×1440)</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <img id="infographic" src="project_infographic.svg" alt="DEPI Project Roadmap Infographic" />
+  <script>
+    function downloadPng() {
+      const img = document.getElementById('infographic');
+      const canvas = document.createElement('canvas');
+      canvas.width = 2560;
+      canvas.height = 1440;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 2560, 1440);
+      const a = document.createElement('a');
+      a.download = 'DEPI_Project_Infographic_2560x1440.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+  </script>
+</body>
+</html>

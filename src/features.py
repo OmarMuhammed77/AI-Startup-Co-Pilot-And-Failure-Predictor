@@ -18,8 +18,8 @@ def engineer_features(raw: pd.DataFrame) -> pd.DataFrame:
 
     if "status" in df.columns:
         df["status"] = df["status"].str.strip().str.lower()
-    df["country_code"] = df["country_code"].astype("string").str.strip().str.upper()
-    df["category_list"] = df["category_list"].astype("string").str.strip().str.lower()
+    df["country_code"] = df["country_code"].astype("string").str.strip().str.upper().replace("", pd.NA)
+    df["category_list"] = df["category_list"].astype("string").str.strip().str.lower().replace("", pd.NA)
     for col in ["state_code", "region", "city"]:
         df[col] = df[col].astype("string").str.strip().str.lower().replace("", np.nan)
     df["country_code"] = df["country_code"].fillna("UNKNOWN")

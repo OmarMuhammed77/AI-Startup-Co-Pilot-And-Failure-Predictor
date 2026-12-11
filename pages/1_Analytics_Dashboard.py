@@ -1,8 +1,10 @@
 
-import streamlit as st
+from pathlib import Path
 import pandas as pd
 import plotly.express as px
-from pathlib import Path
+import streamlit as st
+
+from src.ui_style import apply_custom_theme, render_hero, style_plotly
 
 st.set_page_config(
     page_title="Startup Analytics",
@@ -10,8 +12,12 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📊 Startup Analytics Dashboard")
-st.caption("Explore historical startup data and funding patterns.")
+apply_custom_theme()
+render_hero(
+    badge="Market Intelligence • Historical Crunchbase (~2015)",
+    title="📊 Startup Analytics Dashboard",
+    subtitle="Explore historical startup survival, funding distributions, geographic hubs, and top industry verticals.",
+)
 
 # ===========================
 # Load Data
@@ -63,12 +69,25 @@ countries = st.sidebar.multiselect(
     options=sorted(df["country_code"].dropna().unique())
 )
 
+year_range = st.sidebar.slider(
+    "Founded Year Range",
+    min_value=1990,
+    max_value=2015,
+    value=(1990, 2015)
+)
+include_missing_year = st.sidebar.checkbox("Include startups with missing founded year", value=True)
+
 filtered_df = df[df["status"].isin(statuses)].copy()
 
 if countries:
     filtered_df = filtered_df[
         filtered_df["country_code"].isin(countries)
     ]
+
+year_mask = filtered_df["founded_year"].between(year_range[0], year_range[1])
+if include_missing_year:
+    year_mask = year_mask | filtered_df["founded_year"].isna()
+filtered_df = filtered_df[year_mask]
 
 if filtered_df.empty:
     st.warning("No startups match the selected filters.")
@@ -132,6 +151,7 @@ with col1:
         }
     )
 
+    style_plotly(fig)
     st.plotly_chart(fig, use_container_width=True)
 
 # ===========================
@@ -162,6 +182,7 @@ with col2:
         yaxis={"categoryorder": "total ascending"}
     )
 
+    style_plotly(fig)
     st.plotly_chart(fig, use_container_width=True)
 
 # ===========================
@@ -184,6 +205,7 @@ with col3:
         title="Funding Distribution by Status"
     )
 
+    style_plotly(fig)
     st.plotly_chart(fig, use_container_width=True)
 
 with col4:
@@ -201,6 +223,7 @@ with col4:
         title="Median Funding by Startup Status"
     )
 
+    style_plotly(fig)
     st.plotly_chart(fig, use_container_width=True)
 
 # ===========================
@@ -226,6 +249,7 @@ fig = px.line(
     title="Startups by Founding Year (1990–2015)"
 )
 
+style_plotly(fig)
 st.plotly_chart(fig, use_container_width=True)
 
 # ===========================
@@ -267,6 +291,7 @@ fig.update_layout(
     yaxis={"categoryorder": "total ascending"}
 )
 
+style_plotly(fig)
 st.plotly_chart(fig, use_container_width=True)
 
 # ===========================
@@ -281,4 +306,10 @@ with st.expander("View Dataset"):
 
 st.caption(
     "Source: Historical startup dataset, approximately 2015."
+)
+
+st.info(
+    "**Key Analytical Takeaways:** "
+    "Most historical startups in the dataset are labeled `operating` (~79%), creating significant class imbalance. "
+    "Acquired and IPO startups consistently show higher median funding and multiple funding rounds compared to closed startups."
 )

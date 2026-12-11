@@ -1,7 +1,9 @@
 
-import streamlit as st
 import pandas as pd
 import plotly.express as px
+import streamlit as st
+
+from src.ui_style import apply_custom_theme, render_hero, style_plotly
 
 st.set_page_config(
     page_title="Model Performance",
@@ -9,10 +11,11 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📈 Model Performance Dashboard")
-
-st.caption(
-    "Recorded evaluation results from the multiclass modeling notebook."
+apply_custom_theme()
+render_hero(
+    badge="Evaluation & Transparency • Held-Out Test Set (13,100 Startups)",
+    title="📈 Model Performance Dashboard",
+    subtitle="Cross-validation benchmarks across 8 candidate models, per-class F1 scores, global feature importance, and temporal bias evaluation.",
 )
 
 st.info("Selected Model: Tuned LightGBM (sqrt-balanced)")
@@ -75,6 +78,7 @@ fig.update_layout(
     xaxis_title="Cross-Validation Macro F1-score"
 )
 
+style_plotly(fig)
 st.plotly_chart(fig, use_container_width=True)
 
 st.caption(
@@ -110,6 +114,7 @@ fig = px.bar(
 
 fig.update_layout(yaxis_range=[0, 1])
 
+style_plotly(fig)
 st.plotly_chart(fig, use_container_width=True)
 
 st.dataframe(
@@ -163,6 +168,7 @@ fig = px.bar(
     title="Permutation Feature Importance"
 )
 
+style_plotly(fig)
 st.plotly_chart(fig, use_container_width=True)
 
 # ===========================
@@ -181,6 +187,7 @@ fig = px.pie(
     title="Test Dataset Class Distribution"
 )
 
+style_plotly(fig)
 st.plotly_chart(fig, use_container_width=True)
 
 # ===========================
@@ -205,10 +212,18 @@ fig = px.bar(
     text_auto=True
 )
 
+style_plotly(fig)
 st.plotly_chart(fig, use_container_width=True)
 
 st.warning(
     "The dataset is historical. Calendar-year features "
     "may introduce temporal bias. Model scores are not "
     "calibrated probabilities of future startup outcomes."
+)
+
+st.info(
+    "**Local Explainability (TreeSHAP):** "
+    "Beyond global permutation importance above, the main **AI Startup Co-Pilot** predictor page "
+    "computes exact per-startup **TreeSHAP** values (`pred_contrib=True`) to explain why each individual "
+    "startup receives its risk indicator scores."
 )
