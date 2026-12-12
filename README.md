@@ -4,7 +4,7 @@ An AI-powered machine learning platform designed to analyze startup data, predic
 
 ## 🌐 Live Demo
 
-**[Launch the Streamlit Application](https://ai-startup-co-pilot-and-failure-predictor-ssgpgpddcz9ysmctvwkf.streamlit.app/)**
+**[Launch the Streamlit Application](https://try-ai-7yymo559c65sgdm8lzsdig.streamlit.app/)**
 
 ## 📌 Project Overview
 
