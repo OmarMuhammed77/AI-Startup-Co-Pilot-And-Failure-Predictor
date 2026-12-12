@@ -3,341 +3,481 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Startup Co-Pilot & Failure Predictor — Presentation</title>
+  <title>AI Startup Co-Pilot & Failure Predictor — Full Presentation</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #090d16;
-      color: #f8fafc;
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
       line-height: 1.45;
     }
     .deck { max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px; }
     .slide {
       aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #0f172a 0%, #162038 60%, #111827 100%);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 18px;
-      padding: 46px 56px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 7px solid #0f2942;
+      border-radius: 14px;
+      padding: 40px 54px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
       page-break-after: always;
       position: relative;
       overflow: hidden;
     }
-    .slide::before {
-      content: "";
-      position: absolute;
-      top: -120px; right: -120px;
-      width: 340px; height: 340px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
-      pointer-events: none;
+    .slide.cover {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 65%, #312e81 100%);
+      color: #ffffff;
+      border: none;
     }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #94a3b8; letter-spacing: 0.06em; text-transform: uppercase; }
-    .badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 13px; }
-    h1 { font-size: 48px; font-weight: 800; line-height: 1.15; background: linear-gradient(90deg, #f8fafc, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    h2 { font-size: 34px; font-weight: 700; color: #f8fafc; margin-bottom: 18px; }
-    h3 { font-size: 20px; font-weight: 600; color: #38bdf8; margin-bottom: 10px; }
-    p.subtitle { font-size: 22px; color: #cbd5e1; max-width: 820px; margin-top: 14px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .slide.cover .top-bar { color: #93c5fd; }
+    .slide.cover .badge { background: rgba(255, 255, 255, 0.14); color: #ffffff; border-color: rgba(255, 255, 255, 0.28); }
+    .slide.cover h1 { color: #ffffff; -webkit-text-fill-color: #ffffff; background: none; }
+    .slide.cover p.subtitle { color: #e2e8f0; }
+    .slide.cover .card { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.18); color: #f8fafc; }
+    .slide.cover .kpi { color: #38bdf8; }
+    .slide.cover .footer { color: #cbd5e1; border-top-color: rgba(255, 255, 255, 0.16); }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #64748b; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .badge { background: #eff6ff; color: #0284c7; border: 1px solid #bae6fd; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    h1 { font-size: 44px; font-weight: 800; line-height: 1.15; color: #0f2942; }
+    h2 { font-size: 30px; font-weight: 800; color: #0f2942; margin-bottom: 16px; }
+    h3 { font-size: 18px; font-weight: 700; color: #0284c7; margin-bottom: 8px; }
+    p.subtitle { font-size: 19px; color: #475569; max-width: 880px; margin-top: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
     .card {
-      background: rgba(30, 41, 59, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 14px;
-      padding: 20px 22px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
     }
-    .kpi { font-size: 36px; font-weight: 800; color: #38bdf8; margin-bottom: 4px; }
-    .kpi.green { color: #22c55e; }
-    .kpi.purple { color: #a855f7; }
-    .kpi.orange { color: #f59e0b; }
-    ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    li { font-size: 17px; color: #e2e8f0; padding-left: 18px; position: relative; }
-    li::before { content: "▸"; position: absolute; left: 0; color: #38bdf8; font-weight: 700; }
-    table { width: 100%; border-collapse: collapse; font-size: 16px; }
-    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.18); }
-    th { color: #38bdf8; font-weight: 700; background: rgba(15, 23, 42, 0.5); }
-    tr.highlight td { color: #22c55e; font-weight: 700; background: rgba(34, 197, 94, 0.08); }
-    .arch-flow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
-    .arch-node { flex: 1; text-align: center; padding: 18px 12px; border-radius: 12px; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(56, 189, 248, 0.35); font-weight: 600; font-size: 16px; }
-    .arrow { color: #38bdf8; font-size: 26px; font-weight: 800; }
-    .footer { display: flex; justify-content: space-between; font-size: 13px; color: #64748b; border-top: 1px solid rgba(148, 163, 184, 0.14); padding-top: 12px; }
+    .card.accent-blue { border-top: 4px solid #0284c7; }
+    .card.accent-purple { border-top: 4px solid #6d28d9; }
+    .card.accent-green { border-top: 4px solid #059669; }
+    .card.accent-amber { border-top: 4px solid #d97706; }
+
+    .kpi { font-size: 30px; font-weight: 800; color: #0f2942; margin-bottom: 2px; }
+    .kpi.blue { color: #0284c7; }
+    .kpi.green { color: #059669; }
+    .kpi.purple { color: #6d28d9; }
+    .kpi.amber { color: #d97706; }
+
+    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    li { font-size: 15px; color: #334155; padding-left: 16px; position: relative; }
+    li::before { content: "▸"; position: absolute; left: 0; color: #0284c7; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+    th { color: #0f2942; font-weight: 700; background: #f1f5f9; }
+    tr.highlight td { color: #065f46; font-weight: 700; background: #ecfdf5; }
+
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13.5px; }
+    .bar-label { width: 195px; font-weight: 600; color: #1e293b; text-align: right; }
+    .bar-track { flex: 1; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #0ea5e9); border-radius: 999px; }
+    .bar-val { width: 55px; font-weight: 700; color: #0f2942; }
+
+    .arch-flow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .arch-node { flex: 1; text-align: center; padding: 14px 10px; border-radius: 12px; background: #f8fafc; border: 2px solid #cbd5e1; font-weight: 700; font-size: 14px; color: #0f2942; }
+    .arch-node.primary { background: #eff6ff; border-color: #0284c7; }
+    .arrow { color: #0284c7; font-size: 22px; font-weight: 800; }
+
+    .team-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .team-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #ffffff; padding: 6px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+
+    .footer { display: flex; justify-content: space-between; font-size: 12.5px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+    code { background: #e2e8f0; color: #0f2942; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+
     @media print {
-      body { background: #0f172a; }
+      body { background: #ffffff; }
       .deck { padding: 0; gap: 0; }
-      .slide { border-radius: 0; border: none; box-shadow: none; width: 100vw; height: 100vh; }
+      .slide { border-radius: 0; box-shadow: none; width: 100vw; height: 100vh; }
     }
   </style>
 </head>
 <body>
 <div class="deck">
 
-  <!-- SLIDE 1 -->
-  <section class="slide">
-    <div class="top-bar"><span>DEPI Graduation Project</span><span class="badge">AI &amp; Data Science</span></div>
+  <!-- SLIDE 1: COVER -->
+  <section class="slide cover">
+    <div class="top-bar"><span>DEPI Graduation Project • Digital Egypt Pioneers Initiative</span><span class="badge">AI &amp; Data Science Track</span></div>
     <div>
       <h1>AI Startup Co-Pilot &amp; Failure Predictor</h1>
-      <p class="subtitle">Data-driven startup outcome classification, exact TreeSHAP explainability, and an interactive AI Co-Pilot built on historical Crunchbase data.</p>
-      <div class="grid-4" style="margin-top: 34px;">
-        <div class="card"><div class="kpi">66,368</div><div>Historical Startups</div></div>
-        <div class="card"><div class="kpi green">0.845</div><div>Test Macro ROC-AUC</div></div>
-        <div class="card"><div class="kpi purple">TreeSHAP</div><div>Local Explainability</div></div>
-        <div class="card"><div class="kpi orange">Live App</div><div>Streamlit Cloud</div></div>
+      <p class="subtitle">End-to-end data analysis, leakage-free multiclass ML modeling, exact TreeSHAP explainability, and AI decision support on 66,368 Crunchbase startups.</p>
+      <div class="team-pills">
+        <span class="team-pill">Abdelrahman Mahmoud Sayed</span>
+        <span class="team-pill">Rawan Hany Saad</span>
+        <span class="team-pill">Omar Mohamed Ahmed</span>
+        <span class="team-pill">Omar Mohamed Emad</span>
+        <span class="team-pill">Menas Sayed Abdelazim</span>
+      </div>
+      <div class="grid-4" style="margin-top: 24px;">
+        <div class="card"><div class="kpi">66,368</div><div>Crunchbase Startups</div></div>
+        <div class="card"><div class="kpi">0.845</div><div>Test Macro ROC-AUC</div></div>
+        <div class="card"><div class="kpi">0.499</div><div>Test Macro-F1 (2.25×)</div></div>
+        <div class="card"><div class="kpi">TreeSHAP</div><div>Local Explainability</div></div>
       </div>
     </div>
-    <div class="footer"><span>Team: 6 Members</span><span>Slide 1 / 9</span></div>
+    <div class="footer"><span>December 2026</span><span>Slide 1 / 12</span></div>
   </section>
 
-  <!-- SLIDE 2 -->
+  <!-- SLIDE 2: PROBLEM & STAKEHOLDERS -->
   <section class="slide">
-    <div class="top-bar"><span>01 — Problem &amp; Stakeholders</span><span class="badge">Context</span></div>
+    <div class="top-bar"><span>01 — Problem &amp; Stakeholders</span><span class="badge">Business Context</span></div>
     <div>
       <h2>Why Startup Risk Prediction Matters</h2>
       <div class="grid-2">
-        <div class="card">
+        <div class="card accent-blue">
           <h3>The Business Problem</h3>
           <ul>
-            <li>Early-stage startups face high uncertainty across funding, market timing, and sector dynamics.</li>
-            <li>Founders and analysts struggle to benchmark risk against historical survival and exit patterns.</li>
-            <li>Black-box scores alone are not enough — decision-makers need to know <strong>why</strong> risk is elevated.</li>
+            <li>Early-stage startups operate under high uncertainty in funding runway, market timing, and sector dynamics.</li>
+            <li>Founders and analysts lack transparent, data-backed benchmarks to compare failure vs. survival patterns.</li>
+            <li>Black-box predictions alone are insufficient — decision-makers need to see <strong>which specific factors drive risk</strong>.</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Target Users &amp; Value</h3>
+        <div class="card accent-purple">
+          <h3>Target Users &amp; Value Proposition</h3>
           <ul>
-            <li><strong>Startup Founders:</strong> Benchmark funding pace and identify closure risk drivers.</li>
-            <li><strong>Entrepreneurs:</strong> Explore historical sector and country patterns.</li>
-            <li><strong>Business Analysts:</strong> Filter funding trends via interactive dashboards.</li>
-            <li><strong>Investors:</strong> Supplemental screening signal alongside due diligence.</li>
+            <li><strong>Startup Founders:</strong> Benchmark funding cadence and identify actionable closure risk drivers.</li>
+            <li><strong>Entrepreneurs:</strong> Explore historical sector and geographic funding patterns.</li>
+            <li><strong>Business Analysts:</strong> Filter multi-decade startup trends across countries and categories.</li>
+            <li><strong>Investors:</strong> Supplemental quantitative screening signal alongside due diligence.</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 2 / 9</span></div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 2 / 12</span></div>
   </section>
 
-  <!-- SLIDE 3 -->
+  <!-- SLIDE 3: EXPLORATORY DATA ANALYSIS (EDA) -->
   <section class="slide">
-    <div class="top-bar"><span>02 — Dataset &amp; EDA</span><span class="badge">Crunchbase ~2015</span></div>
+    <div class="top-bar"><span>02 — Exploratory Data Analysis (01_EDA.ipynb)</span><span class="badge">66,368 Records • 14 Columns</span></div>
     <div>
-      <h2>Dataset Characteristics &amp; Key Insights</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Dataset Profile</h3>
-          <ul>
-            <li>Source: Kaggle Crunchbase Startup Dataset (<strong>66,368 rows</strong>, 14 raw columns).</li>
-            <li>Multiclass Target (<code>status</code>): <code>operating</code> (~79%), <code>acquired</code>, <code>closed</code>, <code>ipo</code>.</li>
-            <li>Removed <strong>869 exact/near duplicates</strong> prior to splitting to prevent score inflation.</li>
-            <li>Handled <code>"-"</code> placeholders, invalid negative durations, and missingness explicitly.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Analytical Findings</h3>
-          <ul>
-            <li>Severe <strong>class imbalance</strong> makes raw accuracy misleading (dummy baseline = 79% acc, 0.22 F1).</li>
-            <li><code>acquired</code> and <code>ipo</code> startups exhibit markedly higher median funding and multiple rounds.</li>
-            <li>Missingness itself carries signal (unreported funding correlates with outcome differences).</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 3 / 9</span></div>
-  </section>
-
-  <!-- SLIDE 4 -->
-  <section class="slide">
-    <div class="top-bar"><span>03 — Feature Engineering</span><span class="badge">Leakage-Free Pipeline</span></div>
-    <div>
-      <h2>23 Engineered Features &amp; Custom Transformers</h2>
+      <h2>Dataset Audit, Class Imbalance &amp; Funding Signals</h2>
       <div class="grid-3">
-        <div class="card">
-          <h3>Temporal &amp; Financial</h3>
+        <div class="card accent-blue">
+          <h3>Missingness &amp; Quality Audit</h3>
           <ul>
-            <li><code>founded_year</code> &amp; month</li>
+            <li><code>founded_at</code>: <strong>15,221</strong> missing (~23%)</li>
+            <li><code>state_code</code>: <strong>8,547</strong> | <code>region</code>: <strong>8,030</strong></li>
+            <li><code>country_code</code>: <strong>6,958</strong> (~10.5%)</li>
+            <li><code>category_list</code>: <strong>3,148</strong> | <code>homepage_url</code>: <strong>5,058</strong></li>
+            <li><code>funding_total_usd</code> contained <code>"-"</code> placeholders coerced to <code>NaN</code>.</li>
+          </ul>
+        </div>
+        <div class="card accent-purple">
+          <h3>Severe Class Imbalance</h3>
+          <ul>
+            <li><strong>Operating:</strong> ~79% (dominant majority)</li>
+            <li><strong>Acquired:</strong> ~8.5%</li>
+            <li><strong>Closed:</strong> ~9.1%</li>
+            <li><strong>IPO:</strong> ~2.4% (rarest class)</li>
+            <li><strong>Implication:</strong> Accuracy alone is misleading; we optimize <strong>Macro-F1</strong> &amp; <strong>ROC-AUC</strong>.</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <h3>Key EDA Patterns</h3>
+          <ul>
+            <li><strong>Funding vs. Outcome:</strong> <code>ipo</code> and <code>acquired</code> startups raise substantially higher median funding and more rounds.</li>
+            <li><strong>Time to First Funding:</strong> Median <strong>631 days</strong> (~1.7 years); Mean <strong>1,532 days</strong>.</li>
+            <li><strong>Snapshot Timing:</strong> Median <code>last_funding_year</code> is 2014 for <code>operating</code> vs. 2010–2011 for <code>acquired</code>/<code>closed</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 3 / 12</span></div>
+  </section>
+
+  <!-- SLIDE 4: DATA CLEANING & PREPROCESSING -->
+  <section class="slide">
+    <div class="top-bar"><span>03 — Data Cleaning &amp; Preprocessing (02_data_cleaning.ipynb)</span><span class="badge">Zero Data Leakage</span></div>
+    <div>
+      <h2>Leakage-Free Cleaning &amp; Dual Preprocessing Pipelines</h2>
+      <div class="grid-2">
+        <div class="card accent-blue">
+          <h3>Cleaning &amp; Integrity Rules</h3>
+          <ul>
+            <li>Removed <strong>869 duplicate rows</strong> <em>before</em> train/test splitting to prevent inflated test scores.</li>
+            <li>Standardized text fields (<code>country_code</code> uppercase, <code>category_list</code> &amp; location lowercase, <code>""</code> / <code>"-"</code> → <code>NaN</code>).</li>
+            <li>Coerced future dates (&gt; today) and negative durations (e.g., funding before founding) to <code>NaN</code>.</li>
+            <li>Dropped identifier/leakage columns (<code>permalink</code>, <code>name</code>, <code>homepage_url</code>).</li>
+            <li><strong>Stratified Train/Test Split:</strong> Preserved class proportions with <strong>13,100</strong> companies held out for testing.</li>
+          </ul>
+        </div>
+        <div class="card accent-green">
+          <h3>Two Separate Pipelines (Fit on Train Folds Only)</h3>
+          <ul>
+            <li><strong>Linear Preprocessor (Logistic Regression):</strong><br>Median Imputer + <code>RobustScaler</code> for numeric features; Constant Imputer + <code>OneHotEncoder(min_frequency=10)</code> for categoricals.</li>
+            <li><strong>Tree Preprocessor (LightGBM / RF / HGB):</strong><br>Native <code>NaN</code> passthrough for numeric features (missingness itself is informative); custom <code>FrequencyEncoder</code> + <code>TopCategoryFlags(40)</code> inside <code>ColumnTransformer</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 4 / 12</span></div>
+  </section>
+
+  <!-- SLIDE 5: FEATURE ENGINEERING -->
+  <section class="slide">
+    <div class="top-bar"><span>04 — Feature Engineering (src/features.py &amp; src/transformers.py)</span><span class="badge">23 Engineered Features</span></div>
+    <div>
+      <h2>Transforming 10 Raw Fields into 23 Predictive Features</h2>
+      <div class="grid-3">
+        <div class="card accent-blue">
+          <h3>Temporal &amp; Financial (9)</h3>
+          <ul>
+            <li><code>founded_year</code> &amp; <code>founded_month</code></li>
             <li><code>first_funding_year</code> &amp; <code>last_funding_year</code></li>
             <li><code>time_to_first_funding</code> (days)</li>
             <li><code>age_at_last_funding</code> (years)</li>
-            <li><code>funding_duration</code> &amp; <code>average_funding_per_round</code></li>
+            <li><code>funding_duration</code> (days)</li>
+            <li><code>average_funding_per_round</code></li>
+            <li><code>has_multiple_funding_rounds</code> (0/1)</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Market &amp; Missingness</h3>
+        <div class="card accent-purple">
+          <h3>Market &amp; Missingness (7)</h3>
           <ul>
             <li><code>number_of_categories</code></li>
-            <li><code>has_multiple_categories</code></li>
-            <li><code>primary_category</code></li>
-            <li>4 explicit flags: <code>is_funding_missing</code>, <code>is_founded_date_missing</code>, <code>is_country_missing</code>, <code>is_category_missing</code></li>
+            <li><code>has_multiple_categories</code> (0/1)</li>
+            <li><code>primary_category</code> (first vertical)</li>
+            <li><code>is_funding_missing</code> (0/1)</li>
+            <li><code>is_founded_date_missing</code> (0/1)</li>
+            <li><code>is_country_missing</code> (0/1)</li>
+            <li><code>is_category_missing</code> (0/1)</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Custom <code>src/transformers.py</code></h3>
+        <div class="card accent-green">
+          <h3>Custom Transformers</h3>
           <ul>
-            <li><code>FrequencyEncoder</code>: encodes high-cardinality location &amp; category columns inside CV folds only.</li>
-            <li><code>TopCategoryFlags(40)</code>: 0/1 flags for top 40 pipe-separated market verticals.</li>
-            <li>Zero train/test leakage across all experiments.</li>
+            <li><code>FrequencyEncoder</code>: Replaces high-cardinality fields (<code>city</code>, <code>region</code>, <code>state_code</code>, <code>country_code</code>, <code>primary_category</code>) with training-fold relative frequency (unseen → <code>0.0</code>).</li>
+            <li><code>TopCategoryFlags(40)</code>: Extracts 40 binary flags for top market verticals from pipe-separated <code>category_list</code>.</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 4 / 9</span></div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 5 / 12</span></div>
   </section>
 
-  <!-- SLIDE 5 -->
+  <!-- SLIDE 6: MODEL COMPARISON & TUNING -->
   <section class="slide">
-    <div class="top-bar"><span>04 — Model Comparison</span><span class="badge">3-Fold Stratified CV</span></div>
+    <div class="top-bar"><span>05 — Machine Learning Modeling (03_multiclass_modeling.ipynb)</span><span class="badge">3-Fold Stratified CV</span></div>
     <div>
-      <h2>Handling Imbalance: 8 Models Compared</h2>
+      <h2>8 Models Benchmarked &amp; Hyperparameter Tuning</h2>
+      <div class="grid-2">
+        <div class="card">
+          <table>
+            <thead><tr><th>Model</th><th>Imbalance Handling</th><th>CV Macro-F1</th></tr></thead>
+            <tbody>
+              <tr><td>Dummy (prior)</td><td>None (majority baseline)</td><td>0.222</td></tr>
+              <tr><td>Logistic Regression</td><td><code>class_weight="balanced"</code></td><td>0.375</td></tr>
+              <tr><td>LightGBM (no weights)</td><td>None</td><td>0.404</td></tr>
+              <tr><td>HistGradientBoosting</td><td><code>class_weight="balanced"</code></td><td>0.429</td></tr>
+              <tr><td>LightGBM (balanced)</td><td>Full inverse frequency</td><td>0.449</td></tr>
+              <tr><td>Random Forest</td><td><code>balanced_subsample</code></td><td>0.486</td></tr>
+              <tr><td>LightGBM (sqrt-balanced)</td><td><code>w_i = sqrt(balanced)</code></td><td>0.489</td></tr>
+              <tr class="highlight"><td>Tuned LightGBM (Selected)</td><td><code>sqrt-balanced</code> + RandomSearch</td><td>0.497</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card accent-purple">
+          <h3>Why <code>sqrt-balanced</code> + Regularization?</h3>
+          <ul>
+            <li><strong>No weights:</strong> Ignores minority classes (<code>ipo</code>, <code>closed</code>).</li>
+            <li><strong>Full balanced weights:</strong> Over-predicts rare classes, hurting precision.</li>
+            <li><strong>Sqrt-balanced weights:</strong> Softens the penalty to maximize Macro-F1 across all 4 classes.</li>
+            <li><strong>RandomizedSearchCV (20 iters):</strong> Selected strong regularization (<code>num_leaves=15</code>, <code>min_child_samples=80</code>) so CV (0.497) matches Test (0.499) with <strong>zero overfitting</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 6 / 12</span></div>
+  </section>
+
+  <!-- SLIDE 7: FINAL TEST EVALUATION -->
+  <section class="slide">
+    <div class="top-bar"><span>06 — Held-Out Test Evaluation</span><span class="badge">13,100 Unseen Companies</span></div>
+    <div>
+      <h2>Final Test Metrics &amp; Per-Class Breakdown</h2>
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="card accent-green"><div class="kpi green">0.499</div><div>Test Macro-F1 (2.25× Dummy)</div></div>
+        <div class="card accent-blue"><div class="kpi blue">0.845</div><div>Macro ROC-AUC (OvR)</div></div>
+        <div class="card accent-purple"><div class="kpi purple">76.7%</div><div>Accuracy (Weighted-F1: 0.774)</div></div>
+        <div class="card accent-amber"><div class="kpi amber">0.366</div><div>MCC (Balanced Acc: 52.6%)</div></div>
+      </div>
       <div class="card">
         <table>
-          <thead><tr><th>Model</th><th>Imbalance Strategy</th><th>CV Macro-F1</th><th>Notes</th></tr></thead>
+          <thead><tr><th>Startup Status</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Test Support</th><th>Interpretation</th></tr></thead>
           <tbody>
-            <tr><td>Dummy Classifier</td><td>Majority prior</td><td>0.222</td><td>Always predicts operating</td></tr>
-            <tr><td>Logistic Regression</td><td>Balanced weights</td><td>0.375</td><td>Linear baseline</td></tr>
-            <tr><td>LightGBM (No Weights)</td><td>None</td><td>0.404</td><td>Ignores minority classes</td></tr>
-            <tr><td>HistGradientBoosting</td><td>Balanced weights</td><td>0.429</td><td>Over-predicts rare classes</td></tr>
-            <tr><td>LightGBM (Balanced)</td><td>Inverse frequency</td><td>0.449</td><td>Lower precision on rare classes</td></tr>
-            <tr><td>Random Forest</td><td>Balanced subsample</td><td>0.486</td><td>Strong runner-up</td></tr>
-            <tr class="highlight"><td>Tuned LightGBM (Sqrt-Balanced)</td><td>w_i = sqrt(balanced)</td><td>0.497</td><td>Selected Final Model</td></tr>
+            <tr class="highlight"><td>Operating</td><td>0.889</td><td>0.854</td><td>0.872</td><td>10,486</td><td>Strong precision &amp; recall on majority class</td></tr>
+            <tr><td>Acquired</td><td>0.374</td><td>0.515</td><td>0.434</td><td>1,108</td><td>Captures over half of historical acquisitions</td></tr>
+            <tr><td>Closed</td><td>0.364</td><td>0.330</td><td>0.346</td><td>1,197</td><td>Overlaps in funding profile with operating/acquired</td></tr>
+            <tr><td>IPO</td><td>0.300</td><td>0.405</td><td>0.345</td><td>309</td><td>Rarest class (2.4%); 40.5% recall achieved</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 5 / 9</span></div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 7 / 12</span></div>
   </section>
 
-  <!-- SLIDE 6 -->
+  <!-- SLIDE 8: FEATURE IMPORTANCE & TEMPORAL BIAS -->
   <section class="slide">
-    <div class="top-bar"><span>05 — Evaluation &amp; Transparency</span><span class="badge">Held-out Test (13,100)</span></div>
+    <div class="top-bar"><span>07 — Global Explainability &amp; Bias Analysis</span><span class="badge">Scientific Honesty</span></div>
     <div>
-      <h2>Test Performance &amp; Temporal Bias Sanity Check</h2>
-      <div class="grid-4" style="margin-bottom: 20px;">
-        <div class="card"><div class="kpi green">0.499</div><div>Test Macro-F1 (2.25× baseline)</div></div>
-        <div class="card"><div class="kpi">0.845</div><div>Macro ROC-AUC (OvR)</div></div>
-        <div class="card"><div class="kpi purple">76.7%</div><div>Overall Accuracy</div></div>
-        <div class="card"><div class="kpi orange">52.6%</div><div>Balanced Accuracy</div></div>
-      </div>
+      <h2>What Drives Predictions &amp; Temporal Bias Sanity Check</h2>
       <div class="grid-2">
-        <div class="card">
-          <h3>Per-Class F1 Scores</h3>
-          <ul>
-            <li><strong>Operating:</strong> 0.872 (Precision 0.889, Recall 0.854)</li>
-            <li><strong>Acquired:</strong> 0.434 (Precision 0.374, Recall 0.515)</li>
-            <li><strong>Closed:</strong> 0.346 (Precision 0.364, Recall 0.330)</li>
-            <li><strong>IPO:</strong> 0.345 (Precision 0.300, Recall 0.405)</li>
-          </ul>
+        <div class="card accent-blue">
+          <h3>Top 8 Permutation Importance (Test Macro-F1 Drop)</h3>
+          <div class="bar-row"><div class="bar-label">last_funding_year</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">0.0607</div></div>
+          <div class="bar-row"><div class="bar-label">funding_total_usd</div><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><div class="bar-val">0.0471</div></div>
+          <div class="bar-row"><div class="bar-label">first_funding_year</div><div class="bar-track"><div class="bar-fill" style="width:63%"></div></div><div class="bar-val">0.0382</div></div>
+          <div class="bar-row"><div class="bar-label">number_of_categories</div><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><div class="bar-val">0.0236</div></div>
+          <div class="bar-row"><div class="bar-label">category_list</div><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div><div class="bar-val">0.0158</div></div>
+          <div class="bar-row"><div class="bar-label">founded_year</div><div class="bar-track"><div class="bar-fill" style="width:26%"></div></div><div class="bar-val">0.0156</div></div>
+          <div class="bar-row"><div class="bar-label">age_at_last_funding</div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><div class="bar-val">0.0136</div></div>
+          <div class="bar-row"><div class="bar-label">country_code</div><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><div class="bar-val">0.0112</div></div>
         </div>
-        <div class="card">
-          <h3>Temporal Bias Disclosure</h3>
+        <div class="card accent-amber">
+          <h3>Temporal Bias Sanity Check</h3>
           <ul>
-            <li>Removing calendar-year features drops Macro-F1 from <strong>0.499 → 0.441</strong>.</li>
-            <li>Why: Crunchbase snapshot (~2015) means recent funding correlates with still-operating status.</li>
-            <li>Displayed honestly in the app as <em>uncalibrated risk indicators</em>.</li>
+            <li><strong>Experiment:</strong> Retrained the exact tuned LightGBM pipeline <em>without</em> calendar-year columns (<code>founded_year</code>, <code>first_funding_year</code>, <code>last_funding_year</code>).</li>
+            <li><strong>Result:</strong> Macro-F1 dropped from <strong>0.499 → 0.441</strong> (Balanced Accuracy 0.526 → 0.478).</li>
+            <li><strong>Why:</strong> Because the Crunchbase snapshot ends ~2015, recent funding years naturally correlate with <code>operating</code> status.</li>
+            <li><strong>Mitigation:</strong> Disclosed transparently in the UI as <em>uncalibrated historical risk indicators</em>.</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 6 / 9</span></div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 8 / 12</span></div>
   </section>
 
-  <!-- SLIDE 7 -->
+  <!-- SLIDE 9: SYSTEM ARCHITECTURE & TREESHAP -->
   <section class="slide">
-    <div class="top-bar"><span>06 — Explainability &amp; AI Co-Pilot</span><span class="badge">System Architecture</span></div>
+    <div class="top-bar"><span>08 — System Architecture &amp; Local TreeSHAP</span><span class="badge">Production Pipeline</span></div>
     <div>
-      <h2>From Raw Profile to Explainable Advice</h2>
+      <h2>From Raw Startup Profile to Explainable Advice</h2>
       <div class="arch-flow">
-        <div class="arch-node">Streamlit UI<br><span style="font-size:13px;color:#94a3b8;">Startup Form &amp; Validation</span></div>
+        <div class="arch-node primary">Streamlit UI<br><span style="font-size:12px;color:#475569;font-weight:500;">Form &amp; Date Validation</span></div>
         <div class="arrow">→</div>
-        <div class="arch-node">Feature Pipeline<br><span style="font-size:13px;color:#94a3b8;">23 Features + Transformers</span></div>
+        <div class="arch-node">Feature Pipeline<br><span style="font-size:12px;color:#475569;font-weight:500;">23 Features + Encoders</span></div>
         <div class="arrow">→</div>
-        <div class="arch-node">Tuned LightGBM<br><span style="font-size:13px;color:#94a3b8;">Outcome Probabilities</span></div>
+        <div class="arch-node primary">Tuned LightGBM<br><span style="font-size:12px;color:#475569;font-weight:500;">4 Outcome Risk Scores</span></div>
         <div class="arrow">→</div>
-        <div class="arch-node">Exact TreeSHAP<br><span style="font-size:13px;color:#94a3b8;">pred_contrib Log-Odds</span></div>
+        <div class="arch-node">Exact TreeSHAP<br><span style="font-size:12px;color:#475569;font-weight:500;">pred_contrib Log-Odds</span></div>
         <div class="arrow">→</div>
-        <div class="arch-node">AI Co-Pilot<br><span style="font-size:13px;color:#94a3b8;">Offline + Gemini/OpenAI</span></div>
+        <div class="arch-node primary">AI Co-Pilot<br><span style="font-size:12px;color:#475569;font-weight:500;">Offline + Optional LLM</span></div>
       </div>
-      <div class="grid-2" style="margin-top: 22px;">
-        <div class="card">
+      <div class="grid-2" style="margin-top: 20px;">
+        <div class="card accent-purple">
           <h3>Exact Local TreeSHAP (<code>src/explain.py</code>)</h3>
           <ul>
-            <li>Computes exact per-startup Shapley contributions via LightGBM's native C++ <code>pred_contrib=True</code>.</li>
-            <li>Users switch between <code>closed</code>, <code>operating</code>, <code>acquired</code>, and <code>ipo</code> drivers interactively.</li>
+            <li>Uses LightGBM's native C++ <code>pred_contrib=True</code> to compute exact Shapley values per startup in milliseconds.</li>
+            <li>Users switch interactively between <code>closed</code>, <code>operating</code>, <code>acquired</code>, and <code>ipo</code> feature drivers.</li>
           </ul>
         </div>
-        <div class="card">
+        <div class="card accent-blue">
           <h3>AI Co-Pilot Advisor (<code>src/copilot.py</code>)</h3>
           <ul>
-            <li>Maps failure score to Low / Moderate / High Risk tiers with tailored recommendations.</li>
-            <li>Built-in offline engine guarantees reliability; optional Gemini/OpenAI key unlocks open Q&amp;A.</li>
+            <li>Maps failure risk into Low / Moderate / High Risk tiers with tailored strategic recommendations.</li>
+            <li>Built-in offline engine guarantees zero-downtime reliability; optional Gemini/OpenAI key unlocks open Q&amp;A.</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 7 / 9</span></div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 9 / 12</span></div>
   </section>
 
-  <!-- SLIDE 8 -->
+  <!-- SLIDE 10: STREAMLIT APPLICATION -->
   <section class="slide">
-    <div class="top-bar"><span>07 — Live Application &amp; QA</span><span class="badge">Production Ready</span></div>
+    <div class="top-bar"><span>09 — Interactive Web Application</span><span class="badge">3-Page Streamlit App</span></div>
     <div>
-      <h2>3-Page Streamlit App &amp; Engineering Quality</h2>
+      <h2>Application Modules &amp; User Experience</h2>
       <div class="grid-3">
-        <div class="card">
-          <h3>Page 1: Predictor &amp; Co-Pilot</h3>
+        <div class="card accent-blue">
+          <h3>1. Predictor &amp; Co-Pilot (<code>app.py</code>)</h3>
           <ul>
-            <li>Chronological date validation &amp; unknown field toggles</li>
-            <li>5 KPI cards + Plotly outcome chart</li>
-            <li>Interactive TreeSHAP driver chart + AI Co-Pilot Q&amp;A</li>
+            <li>3-column startup profile form with chronological date validation and <code>Unknown</code> toggles.</li>
+            <li>5 KPI cards + Plotly outcome indicator bar chart.</li>
+            <li>Top 12 TreeSHAP diverging bar chart + AI Co-Pilot advisor.</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Page 2: Analytics Dashboard</h3>
+        <div class="card accent-green">
+          <h3>2. Analytics Dashboard</h3>
           <ul>
-            <li>Sidebar filters: Status, Country, Founding Year (1990–2015)</li>
-            <li>Status donut, top countries, funding boxplots, category ranks</li>
-            <li>Interactive raw dataset preview</li>
+            <li>Sidebar filters: Status, Country, and Founding Year Range (1990–2015).</li>
+            <li>4 KPIs, Status Donut, Top 10 Countries, Log-Funding Boxplots, Yearly Trends, Top 15 Categories.</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Page 3: Model &amp; QA</h3>
+        <div class="card accent-purple">
+          <h3>3. Model Performance Page</h3>
           <ul>
-            <li>Model benchmarks, per-class bars &amp; bias warning</li>
-            <li>Automated tests in <code>tests/test_pipeline.py</code></li>
-            <li>Full UML/DFD docs, User Manual &amp; Cloud Deployment</li>
+            <li>8-model CV comparison chart and per-class Precision/Recall/F1 bars.</li>
+            <li>Global permutation importance, class imbalance chart, and temporal bias warning.</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 8 / 9</span></div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 10 / 12</span></div>
   </section>
 
-  <!-- SLIDE 9 -->
+  <!-- SLIDE 11: TESTING, QA & DEPI DOCUMENTATION -->
   <section class="slide">
-    <div class="top-bar"><span>08 — Future Roadmap</span><span class="badge">Next Steps</span></div>
+    <div class="top-bar"><span>10 — Engineering Quality &amp; DEPI Deliverables</span><span class="badge">QA &amp; Documentation</span></div>
     <div>
-      <h2>Limitations &amp; Future Enhancements</h2>
+      <h2>Automated Testing &amp; Complete DEPI Documentation</h2>
       <div class="grid-2">
-        <div class="card">
+        <div class="card accent-green">
+          <h3>Testing &amp; Quality Assurance (<code>tests/test_pipeline.py</code>)</h3>
+          <ul>
+            <li><strong>Unit Tests:</strong> Validates empty/missing input normalization, chronological feature engineering, and risk tier thresholds.</li>
+            <li><strong>Transformer &amp; Inference Tests:</strong> Verifies <code>FrequencyEncoder</code>, <code>TopCategoryFlags</code>, probability sums (= 1.0), and TreeSHAP output integrity.</li>
+            <li><strong>Bug Tracking:</strong> Documented 10 test cases and 4 resolved bugs in <code>docs/TESTING_AND_QA.md</code>.</li>
+          </ul>
+        </div>
+        <div class="card accent-blue">
+          <h3>DEPI Documentation Suite (<code>docs/</code>)</h3>
+          <ul>
+            <li><strong>Planning &amp; Requirements:</strong> Gantt chart, KPIs, User Stories, and complete Risk Matrix.</li>
+            <li><strong>System Analysis &amp; Design:</strong> Use Case, Architecture, ER Schema, DFD (L0/L1), Sequence, Activity, State, Class, and Deployment diagrams + UI Wireframes.</li>
+            <li><strong>Manuals &amp; Infographic:</strong> User Manual, Technical Documentation, and 16:9 DEPI Roadmap Infographic.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>AI Startup Co-Pilot &amp; Failure Predictor</span><span>Slide 11 / 12</span></div>
+  </section>
+
+  <!-- SLIDE 12: LIMITATIONS & FUTURE WORK -->
+  <section class="slide">
+    <div class="top-bar"><span>11 — Limitations &amp; Future Roadmap</span><span class="badge">Next Steps</span></div>
+    <div>
+      <h2>Honest Limitations &amp; High-Impact Improvements</h2>
+      <div class="grid-2">
+        <div class="card accent-amber">
           <h3>Current Limitations</h3>
           <ul>
-            <li>Historical ~2015 Crunchbase snapshot creates temporal signal dependency.</li>
-            <li>Lacks operational metrics (burn rate, ARR, team size, investor tier).</li>
-            <li>Outcome scores are uncalibrated risk indicators.</li>
+            <li>Historical ~2015 Crunchbase snapshot introduces temporal signal dependency.</li>
+            <li>Dataset lacks operational metrics (burn rate, ARR, headcount, investor tier, round stage).</li>
+            <li>Model probabilities are uncalibrated risk indicators, not guaranteed forecasts.</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Planned Improvements</h3>
+        <div class="card accent-green">
+          <h3>Future Enhancements</h3>
           <ul>
-            <li><strong>Richer Data Signals:</strong> Funding round types (Seed vs. Series A), investor graphs, and NLP on company descriptions.</li>
+            <li><strong>Richer Data Signals:</strong> Add funding round stages (Seed vs. Series A/B), investor quality graphs, and NLP embeddings on company descriptions.</li>
             <li><strong>Time-Based Validation:</strong> Train on older cohorts and evaluate strictly on newer cohorts.</li>
-            <li><strong>Probability Calibration:</strong> Apply <code>CalibratedClassifierCV</code> &amp; threshold tuning for high-recall risk alerts.</li>
+            <li><strong>Probability Calibration:</strong> Apply <code>CalibratedClassifierCV</code> &amp; threshold tuning for high-recall risk warnings.</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="footer"><span>Thank You — Questions?</span><span>Slide 9 / 9</span></div>
+    <div class="footer"><span>Thank You — Questions?</span><span>Slide 12 / 12</span></div>
   </section>
 
 </div>
